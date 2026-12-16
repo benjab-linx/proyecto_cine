@@ -19,7 +19,7 @@ public class Pelicula3D extends Peliculas {
     //valor agregado para los lentes
     @Override
     public int getValorAgregado(){
-        return 2000;
+        return incluyeLentes ? 2000: 0;
     }
     public boolean isIncluyeLentes() {
         return incluyeLentes;

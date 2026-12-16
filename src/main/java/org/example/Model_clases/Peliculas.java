@@ -27,7 +27,7 @@ public abstract class Peliculas implements  Vendible {
     //metodo de la interfas vendible
     @Override
     public int calcularPrecioFinal() {
-        return precioBase + calcularPrecioFinal();
+        return precioBase + getValorAgregado();
     }
     @Override
     public String mostrarDetalle() {
@@ -35,7 +35,7 @@ public abstract class Peliculas implements  Vendible {
     }
     //este get lo ocupa la ventana precio final
     public int  getPrecioFinal(){
-        return calcularPrecioFinal();
+        return  calcularPrecioFinal();
     }
     //creamos los getter and setter
     public int getId() {
