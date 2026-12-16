@@ -173,15 +173,21 @@ public class MainController {
     private Peliculas construirPelicula(int id) {
         String titulo = txtTitulo.getText();
         String genero = txtGenero.getText();
-
-        int duracion = Integer.parseInt(txtDuracion.getText().trim());
-        int precioBase = Integer.parseInt(txtPrecioBase.getText().trim());
+        if (titulo.isEmpty() || genero.isEmpty()) {
+            throw  new IllegalArgumentException("Titulo y genero deben ser obligatorio.");
+        }
+        int duracion = leerEntero(txtDuracion.getText().trim());
+        int precioBase = leerEntero(txtPrecioBase.getText().trim());
 
         if ("HD".equals(cboTipo.getValue())) {
             return new PeliculaHD(id, titulo, genero, duracion, precioBase, txtResolucion.getText());
         } else {
             return new Pelicula3D(id, titulo, genero, duracion, precioBase, chkLentes.isSelected());
         }
+    }
+    private int leerEntero(String texto) {
+        String soloNumeros = texto.replaceAll("[^0-9]","");
+        return Integer.parseInt(soloNumeros);
     }
 
     //muestra mensaje de exito
