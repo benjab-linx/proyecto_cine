@@ -34,7 +34,7 @@ public class PeliculaHD extends Peliculas{
 
     public void setResolucion(String resolucion) {
         // Validación: impide guardar una película HD sin resolución
-        if (resolucion != null || resolucion.trim().isEmpty()){
+        if (resolucion == null || resolucion.trim().isEmpty()){
             throw  new IllegalArgumentException("La resolucion HD no puede estar vacia ");
         }
         this.resolucion = resolucion.trim();
