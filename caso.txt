@@ -1,0 +1,29 @@
+una tienda necesita un sistema de escritorio para administrar el catalogo de peliculas que venden.
+Acrualmente lo hacen de forma manual lo que hace que provoque errores en los precios y la pedida de informacion.
+
+Problema:
+el cine vende 2 tipos de peliculas PeliculasHd Y Peliculas3D las 2 con distintos precios
+- PeliculaHD tiene una resolucion ( ejemplo 1080p) y un recargo fijo de $1000 sobre el precio base
+- Pelicula3D puede incluir lentes y tiene un recargo fijo de $2000 sobre el precio base
+Todas las peliculas tienen id, titulo, genero, duracion y precio base
+
+-Solucion:
+se desarrollo una aplicacion en java con interfaz grafica, JavaFX que permite:
+-Agregar, editar, eliminar y listar peliculas (CRUD)
+-Calcular el precio final de la pelicula segun el tipo de pelicula
+-Guardar los datos en una base de datos de forma persistente, que se administra con heidiSQL
+
+-Conceptos de poo Aplicados
+- se creo la clase abstracta PELICULAS
+- se crearon 2 subclases que heredan lo de la abstracta PELICULASHD Y PELICULAS3D
+- cada subclase sobrecribe getTipo() y getValorAgregado()
+- se creo una interfaz vendible que calcula el precio final y muestra el detalle
+-se creo una interfaz dao que se llamo PeliculaDao y su implemendatacion en la clase PeliculaBDDAO que separa la
+logica de acceso de datos
+- creacion de persistencia lo que traduce los mensajes de errores  SQL a mensajes claros para el ususario
+- y se creo con el patron MVC modelo(Model_clases), vistas(main-view.fxml) y el controlador de la vista (MainController).
+
+intruccion de ejecucion
+1.ejecutar el scrip.SQL en heidiSQL para crear la base de datos
+2.Revisar el usuario y la contraseña de  MYSQL en el archivo UTIL/ConexionBD.java.
+3. Ejecutar la clase App.java desde intelliJ.
