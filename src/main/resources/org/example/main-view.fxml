@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Imports: traen los elementos de JavaFX que se usan en la vista -->
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- VENTANA PRINCIPAL
+     VBox = pone los paneles uno debajo del otro
+     fx:controller = la clase Java que maneja esta vista -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.Controller.MainController"
+      spacing="10" prefWidth="950" prefHeight="600">
+
+    <!-- Margen interno de la ventana -->
+    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+    <!-- TÍTULO -->
+    <Label text="CineVentas - Gestión de Películas" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <!-- PANEL FORMULARIO
+         GridPane = ordena en filas (rowIndex) y columnas (columnIndex) -->
+    <GridPane hgap="10" vgap="8">
+        <Label text="Tipo:"        GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cboTipo" onAction="#cambiarTipo" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Título:"      GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTitulo"     GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Género:"      GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtGenero"     GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Duración (min):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDuracion"   GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Precio base:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPrecioBase" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Resolución (HD):" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtResolucion" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <CheckBox fx:id="chkLentes" text="Incluye lentes (3D)" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <!-- PANEL BOTONES
+         HBox = pone los botones uno al lado del otro
+         onAction="#metodo" = llama a ese método del controlador al hacer clic -->
+    <HBox spacing="10">
+        <Button text="Agregar"    onAction="#agregar"/>
+        <Button text="Actualizar" onAction="#actualizar"/>
+        <Button text="Eliminar"   onAction="#eliminar"/>
+        <Button text="Limpiar"    onAction="#limpiar"/>
+    </HBox>
+
+    <!-- PANEL TABLA
+         onMouseClicked = al hacer clic en una fila llama a seleccionarFila()
+         VBox.vgrow="ALWAYS" = la tabla ocupa todo el espacio que sobra -->
+    <TableView fx:id="tablaPeliculas" onMouseClicked="#seleccionarFila" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId"            text="ID"             prefWidth="50"/>
+            <TableColumn fx:id="colTipo"          text="Tipo"           prefWidth="60"/>
+            <TableColumn fx:id="colTitulo"        text="Título"         prefWidth="200"/>
+            <TableColumn fx:id="colGenero"        text="Género"         prefWidth="120"/>
+            <TableColumn fx:id="colDuracion"      text="Duración"       prefWidth="80"/>
+            <TableColumn fx:id="colPrecioBase"    text="Precio base"    prefWidth="100"/>
+            <TableColumn fx:id="colValorAgregado" text="Valor agregado" prefWidth="110"/>
+            <TableColumn fx:id="colPrecioFinal"   text="Precio final"   prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <!-- MENSAJES: el controlador lo pinta verde (éxito) o rojo (error) -->
+    <Label fx:id="lblMensaje"/>
+</VBox>
